@@ -194,7 +194,7 @@ export function MemberBoard({ initial }: { initial: MembersBoard }) {
 
   function share() {
     if (!board.inviteCode) { openJoin(); return; }
-    const url = new URL("/thanh-vien", location.origin);
+    const url = new URL("/members", location.origin);
     url.hash = new URLSearchParams({ moi: board.inviteCode }).toString();
     changeSheet({ type: "share", link: url.toString() });
   }

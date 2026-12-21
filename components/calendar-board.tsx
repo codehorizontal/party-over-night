@@ -138,7 +138,7 @@ export function CalendarBoard({ initialBoard, organizerEntry = false }: { initia
             {selectedDay && <span className="hero-live done"><i aria-hidden="true" /> Đã chốt kèo</span>}
           </div>
           <h1 id="hero-title"><span className="hero-line">Cuối năm,</span><em className="hero-line">mình gặp nhau.</em></h1>
-          <p>Đánh dấu ngày bạn rảnh, để cả hội chọn một buổi cụng ly trước Tết.</p>
+          <p>Xóm Nhà Lá là nơi những tâm hồn đồng điệu gặp nhau, cùng giữ ngọn lửa nhiệt huyết, sống tươi trẻ, yêu đời và lan tỏa năng lượng tích cực.</p>
           <a className="button hero-button" href="#lich"><span>Xem lịch bình chọn</span> <ArrowDown size={17} strokeWidth={2.4} /></a>
         </div>
         <div className="hero-photo">
@@ -156,7 +156,7 @@ export function CalendarBoard({ initialBoard, organizerEntry = false }: { initia
         </div>
         {selectedDay
           ? <button type="button" className="button button-outline" onClick={() => openDay(selectedDay.date)}>Xem chi tiết <ArrowRight size={16} /></button>
-          : <Link href="/quan" className="button button-outline">Xem quán <ArrowRight size={16} /></Link>}
+          : <Link href="/venues" className="button button-outline">Xem quán <ArrowRight size={16} /></Link>}
         {celebrating && <div className="confetti" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ "--piece": i } as React.CSSProperties} />)}</div>}
       </div>}
       {expired && !selectedDay && <p className="sync-notice"><CalendarDays size={17} /> Đợt bình chọn đã kết thúc ngày 30/01/2027.</p>}
@@ -177,7 +177,7 @@ export function CalendarBoard({ initialBoard, organizerEntry = false }: { initia
             </div>}
           </section>
           <section className="card side-card" aria-labelledby="venue-preview-heading">
-            <Link className="venue-preview" href="/quan">
+            <Link className="venue-preview" href="/venues">
               <span className="venue-preview-stack" aria-hidden="true">
                 {VENUES.map((venue) => <span className="venue-preview-photo" key={venue.id}>
                   {venue.image ? <Image src={venue.image} alt="" fill sizes="34px" /> : <ImageOff size={15} />}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SEO_PAGES, SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "@fontsource/be-vietnam-pro/vietnamese-400.css";
 import "@fontsource/be-vietnam-pro/latin-400.css";
 import "@fontsource/be-vietnam-pro/vietnamese-500.css";
@@ -14,8 +15,11 @@ import "@fontsource/playfair-display/latin-700-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kèo Cuối Năm · Lịch hẹn của nhóm",
-  description: "Đánh dấu ngày rảnh và chốt một buổi gặp mặt trước Tết cùng cả nhóm.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SEO_PAGES["/"].description,
+  authors: [SITE_AUTHOR],
+  icons: { icon: { url: "/favico.png", type: "image/png", sizes: "96x96" } },
   robots: { index: false, follow: false },
 };
 

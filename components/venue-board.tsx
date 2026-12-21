@@ -128,7 +128,7 @@ export function VenueBoard({ initial }: { initial: Board }) {
 
   function share() {
     if (!board.inviteCode) { openJoin(); return; }
-    const url = new URL("/quan", location.origin);
+    const url = new URL("/venues", location.origin);
     url.hash = new URLSearchParams({ moi: board.inviteCode }).toString();
     changeSheet({ type: "share", link: url.toString() });
   }

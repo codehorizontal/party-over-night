@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Beer, CalendarDays, Link2, LockKeyhole, Users } from "lucide-react";
 
@@ -24,16 +25,16 @@ export function SiteHeader({ page, member, isOrganizer, canInvite, onGroupAction
   return <header className="site-header">
     <div className="page-width header-inner">
       <Link href="/" className="wordmark" aria-label="Kèo Cuối Năm, trang chủ">
-        <span className="logo"><Beer size={22} strokeWidth={1.85} /></span>
+        <Image src="/favico.png" alt="" width={38} height={38} className="logo" unoptimized />
         <span>Kèo Cuối Năm<span className="wordmark-stop">.</span></span>
       </Link>
       <nav className="site-nav" aria-label="Điều hướng chính">
         <Link href="/" aria-current={page === "calendar" ? "page" : undefined}><CalendarDays size={16} aria-hidden="true" />Lịch</Link>
-        <Link href="/quan" aria-current={page === "venues" ? "page" : undefined}><Beer size={16} aria-hidden="true" />Quán</Link>
-        <Link href="/thanh-vien" aria-current={page === "members" ? "page" : undefined}><Users size={16} aria-hidden="true" />Thành viên</Link>
+        <Link href="/venues" aria-current={page === "venues" ? "page" : undefined}><Beer size={16} aria-hidden="true" />Quán</Link>
+        <Link href="/members" aria-current={page === "members" ? "page" : undefined}><Users size={16} aria-hidden="true" />Thành viên</Link>
       </nav>
       <div className="header-actions">
-        {member && <Link href="/thanh-vien" className="member-label" title={member.name} aria-label={`Hồ sơ của ${member.name}`}>
+        {member && <Link href="/members" className="member-label" title={member.name} aria-label={`Hồ sơ của ${member.name}`}>
           <MemberAvatar name={member.name} avatarUrl={member.avatarUrl} size={28} />
           <span className="member-label-name">{member.name}</span>
         </Link>}
@@ -49,8 +50,8 @@ export function SiteHeader({ page, member, isOrganizer, canInvite, onGroupAction
 export function SiteFooter() {
   return <footer className="site-footer">
     <div className="page-width footer-inner">
-      <span><Beer size={16} /> Kèo Cuối Năm</span>
-      <Link href="/quan-tri"><LockKeyhole size={14} /> Trang người tổ chức</Link>
+      <span><Image src="/favico.png" alt="" width={18} height={18} unoptimized /> Kèo Cuối Năm</span>
+      <Link href="/organizer"><LockKeyhole size={14} /> Trang người tổ chức</Link>
     </div>
   </footer>;
 }

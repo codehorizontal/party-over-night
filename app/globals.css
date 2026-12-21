@@ -55,9 +55,8 @@ svg { flex-shrink: 0; vertical-align: middle; }
 @keyframes header-shadow { from { box-shadow: var(--shadow-sm); } to { box-shadow: 0 4px 18px #30205c30; } }
 .header-inner { min-height: 72px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; }
 .wordmark { display: inline-flex; justify-self: start; align-items: center; gap: 11px; font-size: 18px; font-weight: 700; letter-spacing: -.045em; white-space: nowrap; }
-.logo { position: relative; width: 38px; height: 38px; display: inline-grid; place-items: center; border-radius: 12px; background: var(--grad); background-size: 200% 200%; color: #fff; box-shadow: 0 6px 18px -4px #ff4f9180; animation: gradient-pan 6s ease infinite; transition: transform .4s var(--ease-spring); }
+.logo { width: 38px; height: 38px; flex-shrink: 0; object-fit: contain; transition: transform .4s var(--ease-spring); }
 .wordmark:hover .logo { transform: rotate(-12deg) scale(1.08); }
-.wordmark:hover .logo svg { animation: wiggle .5s ease-in-out; }
 .wordmark-stop { background: var(--grad-warm); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .site-nav { display: flex; justify-self: center; align-items: center; gap: 3px; padding: 4px; border-radius: 99px; background: var(--violet-soft); }
 .site-nav a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 6px 11px; border-radius: 99px; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -327,8 +326,7 @@ body:has(.sheet[open]) { overflow: hidden; }
   .page-width { width: calc(100% - 32px); }
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding-block: 8px; }
   .wordmark { font-size: 16px; gap: 7px; }
-  .logo { width: 33px; height: 33px; border-radius: 10px; }
-  .logo svg { width: 19px; }
+  .logo { width: 33px; height: 33px; }
   .header-actions { grid-column: 2; grid-row: 1; gap: 6px; }
   .header-button { padding-inline: 10px; font-size: 11px; min-height: 40px; gap: 5px; }
   .admin-tag { display: none; }
