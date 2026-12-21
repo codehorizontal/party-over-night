@@ -37,7 +37,7 @@ export function SiteHeader({ page, member, isOrganizer, canInvite, onGroupAction
           <MemberAvatar name={member.name} avatarUrl={member.avatarUrl} size={28} />
           <span className="member-label-name">{member.name}</span>
         </Link>}
-        {isOrganizer && <span className="admin-tag"><LockKeyhole size={13} /> Người tổ chức</span>}
+        {isOrganizer && <span className="admin-tag" title="Người tổ chức"><LockKeyhole size={13} aria-hidden="true" /><span>Người tổ chức</span></span>}
         <button type="button" className="button header-button" onClick={onGroupAction}>
           {canInvite ? <Link2 size={17} /> : <Users size={17} />}<span>{canInvite ? "Mời bạn" : "Tham gia nhóm"}</span>
         </button>

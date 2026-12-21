@@ -10,7 +10,7 @@
     "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/calendar.test.ts tests/venues.test.ts"
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/calendar.test.ts tests/venues.test.ts tests/members.test.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.2.0",
