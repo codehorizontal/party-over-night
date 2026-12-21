@@ -1,0 +1,34 @@
+{
+  "name": "keo-cuoi-nam",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/prepare-standalone.mjs",
+    "start": "node --env-file-if-exists=.env.local .next/standalone/server.js",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/calendar.test.ts tests/venues.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.2.0",
+    "@fontsource/playfair-display": "^5.2.0",
+    "lucide-react": "^0.468.0",
+    "next": "16.5.3",
+    "pg": "^8.16.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5.9.0"
+  }
+}
